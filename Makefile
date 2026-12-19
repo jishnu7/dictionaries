@@ -25,7 +25,8 @@ GOVARNAM_SRC      := $(abspath $(INDIC_KEYBOARD_DIR))/native/govarnam/govarnam
 # Make varnamcli + libgovarnam discoverable on both Linux (LD) and macOS (DYLD).
 VARNAM_ENV        := PATH="$(VARNAM_DIR):$$PATH" LD_LIBRARY_PATH="$(VARNAM_DIR):$$LD_LIBRARY_PATH" DYLD_LIBRARY_PATH="$(VARNAM_DIR):$$DYLD_LIBRARY_PATH"
 
-GO_ENV := GOFLAGS=-buildvcs=false
+# govarnam v1.9.1 declares its own bool, which conflicts with the C23 keyword.
+GO_ENV := GOFLAGS=-buildvcs=false CGO_CFLAGS="$(or $(CGO_CFLAGS),-O2 -g) -std=gnu17"
 
 PY  := python3
 LANG ?=
