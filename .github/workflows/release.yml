@@ -1,7 +1,6 @@
 name: Build and publish language packs
 
-# Builds every language artifact from the committed per-language sources in languages/ and
-# publishes <lang>.zip + index.json that Indic Keyboard's VarnamDownloadManager downloads.
+# Publish <lang>.zip, voice-<lang>.zip and a single index.json for Indic Keyboard.
 
 on:
   push:
@@ -77,9 +76,9 @@ jobs:
             echo "tag=${tag}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build packs + index.json
+      - name: Build dictionary and voice packs with a shared index.json
         run: |
-          make all \
+          make all VOICES=1 \
             VERSION="${{ steps.meta.outputs.version }}" \
             BASE_URL="${{ github.server_url }}/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}" \
             LANGS="${{ github.event.inputs.langs }}"

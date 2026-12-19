@@ -13,6 +13,8 @@
 #
 # make dicttool rebuilds the committed tools/dicttool_aosp.jar from the keyboard repo (rare).
 
+# Set VOICES=1 for release builds. Dictionary development stays lightweight.
+VOICE_FLAG := $(if $(filter 1,$(VOICES)),--voices)
 BASE_URL          ?=
 GOVARNAM_VER      ?= v1.9.1
 INDIC_KEYBOARD_DIR ?= ..
@@ -129,7 +131,7 @@ lang: prep-varnam ## full chain for one LANG
 	$(VARNAM_ENV) $(PY) build.py --base-url "$(BASE_URL)" lang $(LANG)
 
 index: ## aggregate dist/index.json from the per-language sidecars
-	$(PY) build.py index
+	$(PY) build.py --base-url "$(BASE_URL)" $(VOICE_FLAG) index
 
 stats: ## per-language word/bigram/xlit counts and sizes of the built packs (from dist/)
 	$(PY) build.py stats
@@ -149,4 +151,4 @@ prep-all:  # ensure varnamcli + reverse-translit exist and every varnam language
 	done
 
 all: prep-all ## build every language + index.json (LANGS="ml hi" for a subset)
-	$(VARNAM_ENV) $(PY) build.py --base-url "$(BASE_URL)" all $(if $(LANGS),--langs $(LANGS))
+	$(VARNAM_ENV) $(PY) build.py --base-url "$(BASE_URL)" $(VOICE_FLAG) all $(if $(LANGS),--langs $(LANGS))

@@ -1,0 +1,153 @@
+{
+  "en": {
+    "name": "English",
+    "version": 1,
+    "model": "Moonshine Small",
+    "format": "moonshine-streaming-ort",
+    "license": "MIT",
+    "author": "Moonshine AI",
+    "source": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/",
+    "files": {
+      "adapter.ort": {
+        "size": 2870320,
+        "sha256": "100d4806a3ba19b739fa9ae5c952e4d5267983090eea4a085e08d3e0bfd6875b"
+      },
+      "cross_kv.ort": {
+        "size": 5356496,
+        "sha256": "aa0ed033b7065ef744c36dce00228c708b43f2f2410e8ec782a960105c8595f7"
+      },
+      "decoder_kv.ort": {
+        "size": 82043616,
+        "sha256": "e4fae3869851b861177b5e1619c77ec9262365b2747ec322298d11753e88b38d"
+      },
+      "encoder.ort": {
+        "size": 44148536,
+        "sha256": "f61486dc7b017cee99196366dcc977a173f45f2f387b0b7977695d0f0565d234"
+      },
+      "frontend.model.ort": {
+        "size": 26992,
+        "sha256": "4a8d5ef7e99a5e3011dbf09ffac4176056587f2aec20f885d606b9f55fbed408"
+      },
+      "frontend.weights.ort": {
+        "size": 7769416,
+        "sha256": "5379f3dfebe849c6cbacf84f0aa7441956f9572efe1720d44aa267e7dff93056"
+      },
+      "streaming_config.json": {
+        "size": 512,
+        "sha256": "26f02b6afb22d60871a5efd85c3d38e569cc0ddb6c5eb6e93d3260152ae8a47a"
+      },
+      "tokenizer.bin": {
+        "size": 249974,
+        "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+      }
+    }
+  },
+  "hi": {
+    "name": "Hindi",
+    "version": 1,
+    "model": "Koyal 120M",
+    "format": "koyal-tdt-int8-onnx",
+    "license": "CC-BY-4.0",
+    "author": "Adalat AI",
+    "source": "https://huggingface.co/adalat-ai/koyal-hi-120m-1.0-onnx/resolve/7430294230d0eb468efaba028bf410226a8c5ca4/",
+    "files": {
+      "config.json": {
+        "size": 265,
+        "sha256": "81f3716a75219511ecec12e9df30080c50e7fc17cf4f48eb985bd0e98d6a3336"
+      },
+      "decoder_joint-model.int8.onnx": {
+        "size": 15525158,
+        "sha256": "968a68c582b2fe6b396ea3ecba2cb1be7dbf009283c2d284cac3ca6928942cbe"
+      },
+      "encoder-model.int8.onnx": {
+        "size": 185341627,
+        "sha256": "105864927eba071e4974397d7034921f053ee96083a6a56a6a06160ef99612c2"
+      },
+      "vocab.txt": {
+        "size": 6038,
+        "sha256": "2b079c26dfcb4e9246f9703f1f16aff11b1abd2950d28ca1d9af5a1cd79d6e54"
+      }
+    }
+  },
+  "kn": {
+    "name": "Kannada",
+    "version": 1,
+    "model": "Koyal 120M",
+    "format": "koyal-tdt-int8-onnx",
+    "license": "CC-BY-4.0",
+    "author": "Adalat AI",
+    "source": "https://huggingface.co/adalat-ai/koyal-kn-120m-1.0-onnx/resolve/6ec535ac40b50f7046f17fa1f5eea32360acdefd/",
+    "files": {
+      "config.json": {
+        "size": 265,
+        "sha256": "81f3716a75219511ecec12e9df30080c50e7fc17cf4f48eb985bd0e98d6a3336"
+      },
+      "decoder_joint-model.int8.onnx": {
+        "size": 15525158,
+        "sha256": "583127df4a55d02e119c3b897e5a2e667eeb5e773d435d560259c84cb7b07b16"
+      },
+      "encoder-model.int8.onnx": {
+        "size": 185341627,
+        "sha256": "2e42e3a35d9888a8a129d0df78a95ea05ee126846f599f3aa8daa9a1094ea68b"
+      },
+      "vocab.txt": {
+        "size": 6107,
+        "sha256": "83e5289dfd84f12881c8f8093b3d62a7c34d28b1bdd0b57fe8b18aeebd7daa6a"
+      }
+    }
+  },
+  "ml": {
+    "name": "Malayalam",
+    "version": 1,
+    "model": "Koyal 120M",
+    "format": "koyal-tdt-int8-onnx",
+    "license": "CC-BY-4.0",
+    "author": "Adalat AI",
+    "source": "https://huggingface.co/adalat-ai/koyal-ml-120m-1.0-onnx/resolve/ed18dec018d95dd099ce22dbd6e951dd1e28bf55/",
+    "files": {
+      "config.json": {
+        "size": 265,
+        "sha256": "81f3716a75219511ecec12e9df30080c50e7fc17cf4f48eb985bd0e98d6a3336"
+      },
+      "decoder_joint-model.int8.onnx": {
+        "size": 15525158,
+        "sha256": "354d3daef927028d60be6276b1e13a0161e26540936de3270bddb547369ef488"
+      },
+      "encoder-model.int8.onnx": {
+        "size": 185341627,
+        "sha256": "ad348c42d49b500fd6b46b2bc895827adb596d484af7939964ec2ece46cab431"
+      },
+      "vocab.txt": {
+        "size": 6378,
+        "sha256": "c2db7814441179ee8eb587120d9449fc398971b3197aa53136e0f104625ebfa4"
+      }
+    }
+  },
+  "te": {
+    "name": "Telugu",
+    "version": 1,
+    "model": "Koyal 120M",
+    "format": "koyal-tdt-int8-onnx",
+    "license": "CC-BY-4.0",
+    "author": "Adalat AI",
+    "source": "https://huggingface.co/adalat-ai/koyal-te-120m-1.0-onnx/resolve/0b92030b0a224cbdbfc55991cbe2be50eb1a7e67/",
+    "files": {
+      "config.json": {
+        "size": 265,
+        "sha256": "81f3716a75219511ecec12e9df30080c50e7fc17cf4f48eb985bd0e98d6a3336"
+      },
+      "decoder_joint-model.int8.onnx": {
+        "size": 15525158,
+        "sha256": "7be6ba504041e733cb29ef6f5bdc036fede4e62cb872b2e51b44d0df7d9fef94"
+      },
+      "encoder-model.int8.onnx": {
+        "size": 185341627,
+        "sha256": "7a5096eb834ba6b220cf30e4ec55fae7987e767e2df891864c715c2fbe04dfd8"
+      },
+      "vocab.txt": {
+        "size": 5623,
+        "sha256": "2f915352a1589f34af9251801804b43c558f429504b9c42c56d2d71d4eafcea0"
+      }
+    }
+  }
+}

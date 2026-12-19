@@ -426,8 +426,9 @@ def pack_id(code, meta):
     return f"{code}-{script_tag(meta)}" if meta.get("script_variant") else code
 
 
-def build_index(version=None):
+def build_index(version=None, *, voices=False, base_url=""):
     """Aggregate the dist/<code>.json sidecars into dist/index.json."""
+    DIST.mkdir(parents=True, exist_ok=True)
     schemes = []
     for sidecar in sorted(DIST.glob("*.json")):
         if sidecar.name == "index.json":
@@ -436,6 +437,9 @@ def build_index(version=None):
     if version is None:
         version = max((s.get("version", 1) for s in schemes), default=1)
     index = {"version": version, "schemes": schemes}
+    if voices:
+        from voice.build import build_voices
+        index["voices"] = build_voices(DIST, base_url)
     (DIST / "index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False),
                                      encoding="utf-8")
     print(f"wrote {DIST / 'index.json'} ({len(schemes)} languages)")
@@ -517,6 +521,8 @@ def main():
                          "language's meta.json version; drives update detection)")
     ap.add_argument("--base-url", default="",
                     help="base URL prepended to each zip's url field in index.json")
+    ap.add_argument("--voices", action="store_true",
+                    help="include verified voice packs when building the index")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("combined", "dict", "xlit", "varnam", "pack", "lang"):
         sub.add_parser(name).add_argument("code")
@@ -552,7 +558,7 @@ def main():
     elif args.cmd == "lang":
         build_lang(args.code, version_for(args.code), args.base_url)
     elif args.cmd == "index":
-        build_index(args.version)
+        build_index(args.version, voices=args.voices, base_url=args.base_url)
     elif args.cmd == "stats":
         print_stats()
     elif args.cmd == "all":
@@ -561,7 +567,7 @@ def main():
                 print(f"{code}: no wordfreq.txt yet — skipping (run a crawl to seed it)")
                 continue
             build_lang(code, version_for(code), args.base_url)
-        build_index(args.version)
+        build_index(args.version, voices=args.voices, base_url=args.base_url)
 
 
 if __name__ == "__main__":
