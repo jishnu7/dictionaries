@@ -1,4 +1,31 @@
 {
+  "hi": {
+    "name": "Hindi",
+    "version": 1,
+    "model": "Koyal 120M",
+    "format": "koyal-tdt-int8-onnx",
+    "license": "CC-BY-4.0",
+    "author": "Adalat AI",
+    "source": "https://huggingface.co/adalat-ai/koyal-hi-120m-1.0-onnx/resolve/7430294230d0eb468efaba028bf410226a8c5ca4/",
+    "files": {
+      "config.json": {
+        "size": 265,
+        "sha256": "81f3716a75219511ecec12e9df30080c50e7fc17cf4f48eb985bd0e98d6a3336"
+      },
+      "decoder_joint-model.int8.onnx": {
+        "size": 15525158,
+        "sha256": "968a68c582b2fe6b396ea3ecba2cb1be7dbf009283c2d284cac3ca6928942cbe"
+      },
+      "encoder-model.int8.onnx": {
+        "size": 185341627,
+        "sha256": "105864927eba071e4974397d7034921f053ee96083a6a56a6a06160ef99612c2"
+      },
+      "vocab.txt": {
+        "size": 6038,
+        "sha256": "2b079c26dfcb4e9246f9703f1f16aff11b1abd2950d28ca1d9af5a1cd79d6e54"
+      }
+    }
+  },
   "kn": {
     "name": "Kannada",
     "version": 1,
@@ -53,6 +80,33 @@
       }
     }
   },
+  "ta": {
+    "name": "Tamil",
+    "version": 1,
+    "model": "Koyal 120M",
+    "format": "koyal-tdt-int8-onnx",
+    "license": "CC-BY-4.0",
+    "author": "Adalat AI",
+    "source": "https://huggingface.co/adalat-ai/koyal-ta-120m-1.0-onnx/resolve/7770d30df8f11f6a9ecd2550defd94e05e3a6522/",
+    "files": {
+      "config.json": {
+        "size": 265,
+        "sha256": "81f3716a75219511ecec12e9df30080c50e7fc17cf4f48eb985bd0e98d6a3336"
+      },
+      "decoder_joint-model.int8.onnx": {
+        "size": 15525158,
+        "sha256": "de1a1d7f10def2ae71a07025e07b7bfe7368ffb0af79765179e9aa56b9083cf9"
+      },
+      "encoder-model.int8.onnx": {
+        "size": 185341627,
+        "sha256": "48ff7061855d81f463da7fe89bd3a779c4755d399f942c26728686b1ce254204"
+      },
+      "vocab.txt": {
+        "size": 6647,
+        "sha256": "784ebbc1ac5438cbee8ee9462fd8c551bc4493022e64ef7a98eeacf5aca67747"
+      }
+    }
+  },
   "te": {
     "name": "Telugu",
     "version": 1,
@@ -80,48 +134,6 @@
       }
     }
   },
-  "tiny-en": {
-    "name": "English",
-    "version": 1,
-    "model": "TinyASR",
-    "format": "tinyasr-tzf",
-    "license": "Apache-2.0",
-    "author": "TinyASR contributors",
-    "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/",
-    "files": {
-      "model.tzf": {
-        "gzip": "en-ru-uk.tzf.gz",
-        "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
-        "size": 33400935
-      },
-      "vad.onnx": {
-        "gzip": "silero_vad.onnx.gz",
-        "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
-        "size": 1936861
-      }
-    }
-  },
-  "tiny-hi": {
-    "name": "Hindi, Marathi, Urdu",
-    "version": 1,
-    "model": "TinyASR",
-    "format": "tinyasr-tzf",
-    "license": "Apache-2.0",
-    "author": "TinyASR contributors",
-    "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/",
-    "files": {
-      "model.tzf": {
-        "gzip": "hi-mr-ur.tzf.gz",
-        "sha256": "5f537351717b1770462a9d5b5c073e02a8f861b7610afcf517f7b7127cff3840",
-        "size": 31845599
-      },
-      "vad.onnx": {
-        "gzip": "silero_vad.onnx.gz",
-        "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
-        "size": 1936861
-      }
-    }
-  },
   "tiny-bn": {
     "name": "Bengali",
     "version": 1,
@@ -143,8 +155,8 @@
       }
     }
   },
-  "tiny-ta": {
-    "name": "Tamil",
+  "tiny-en": {
+    "name": "English",
     "version": 1,
     "model": "TinyASR",
     "format": "tinyasr-tzf",
@@ -153,9 +165,9 @@
     "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/",
     "files": {
       "model.tzf": {
-        "gzip": "ta-te-kn-ml.tzf.gz",
-        "sha256": "650a602c38c3472f0edc7aed79419fa059dc1b8887dc2e49e2333503add04853",
-        "size": 38749394
+        "gzip": "en-ru-uk.tzf.gz",
+        "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
+        "size": 33400935
       },
       "vad.onnx": {
         "gzip": "silero_vad.onnx.gz",
@@ -177,6 +189,27 @@
         "gzip": "gu-bn-pa-si-or-as.tzf.gz",
         "sha256": "5199fb8981ed019731d7baa1b078043607814b9c10ee76f0ef741a4583d9c83d",
         "size": 38290793
+      },
+      "vad.onnx": {
+        "gzip": "silero_vad.onnx.gz",
+        "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+        "size": 1936861
+      }
+    }
+  },
+  "tiny-mr": {
+    "name": "Marathi, Urdu",
+    "version": 1,
+    "model": "TinyASR",
+    "format": "tinyasr-tzf",
+    "license": "Apache-2.0",
+    "author": "TinyASR contributors",
+    "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/",
+    "files": {
+      "model.tzf": {
+        "gzip": "hi-mr-ur.tzf.gz",
+        "sha256": "5f537351717b1770462a9d5b5c073e02a8f861b7610afcf517f7b7127cff3840",
+        "size": 31845599
       },
       "vad.onnx": {
         "gzip": "silero_vad.onnx.gz",

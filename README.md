@@ -93,15 +93,15 @@ even when the keyboard uses several scripts or layouts. English has a voice pack
 even though its dictionary ships with the app.
 
 * [TinyASR](https://github.com/dkaraush/tinyasr) uses Apache-2.0 models and MIT-licensed Silero VAD.
-  The five `voice-tiny-*` packs cover English (en), Hindi/Marathi/Urdu (hi),
-  Bengali (bn), Gujarati/Punjabi/Odia/Assamese (gu) and Tamil (ta).
+  The four `voice-tiny-*` packs cover English (en), Marathi/Urdu (mr),
+  Bengali (bn) and Gujarati/Punjabi/Odia/Assamese (gu).
   Each group uses one download identified by the code in parentheses.
   Source hashes and sizes in `files` verify the gzip downloads before extraction.
   Each ZIP includes `model.tzf`, `vad.onnx` and license notices.
-* Beta 1 still reads the English and Hindi entries in `voice/beta1.json`.
-  Preserve release v11 and its assets. These two links stay in the shared index,
-  but new releases do not rebuild or redistribute those ZIPs.
-* Kannada, Malayalam and Telugu use [Adalat AI Koyal 120M](https://huggingface.co/collections/adalat-ai/koyal-onnx)
+* Beta 1 still reads the English entry in `voice/beta1.json`.
+  Preserve release v11 and its assets. This link stays in the shared index,
+  but new releases do not rebuild or redistribute that ZIP.
+* Hindi, Kannada, Malayalam, Tamil and Telugu use [Adalat AI Koyal 120M](https://huggingface.co/collections/adalat-ai/koyal-onnx)
   INT8 ONNX exports ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   Each archive contains the encoder, joint decoder, vocabulary and config.
   The keyboard supplies shared processing components such as the NeMo 80-band frontend.
@@ -123,8 +123,8 @@ make index VOICES=1 BASE_URL=https://github.com/jishnu7/dictionaries/releases/do
 python3 -m unittest voice.test_packs
 ```
 
-The initial download is about 783 MB. The builder verifies each file against
-`voice/models.json` and caches it by SHA-256 in `build/voice/`. The eight
+The initial download is about 1146 MB. The builder verifies each file against
+`voice/models.json` and caches it by SHA-256 in `build/voice/`. The nine
 `dist/voice-*.zip` files are release assets only. Local builds without
 `VOICES=1` remain dictionary-only. When updating a model, verify source and
 license, update its pinned URLs, sizes and hashes, then increment its own version.

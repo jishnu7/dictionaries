@@ -74,7 +74,7 @@ def build_pack(lang, model, output, base_url):
     entry = dict(model, id=f"voice-{lang}", lang=lang, file=path.name,
                  size=path.stat().st_size, sha256=digest(path))
     if lang.startswith("tiny-"):
-        # Keep legacy voice-en and voice-hi entries available to beta 1.
+        # Keep the legacy voice-en entry available to beta 1.
         entry["lang"] = lang.removeprefix("tiny-")
     if base_url:
         entry["url"] = f"{base_url.rstrip('/')}/{path.name}"

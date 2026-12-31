@@ -70,7 +70,7 @@ class VoicePackTest(unittest.TestCase):
 
     def test_beta_one_links_are_preserved_without_rebuilding(self):
         legacy = json.loads(Path(__file__).with_name("beta1.json").read_text())
-        self.assertEqual([p["id"] for p in legacy], ["voice-en", "voice-hi"])
+        self.assertEqual([p["id"] for p in legacy], ["voice-en"])
         (self.root / "beta1.json").write_text(json.dumps(legacy))
         self.models.write_text("{}")
         build.build_index(voices=True, base_url="https://example.org/v12")
@@ -79,7 +79,7 @@ class VoicePackTest(unittest.TestCase):
             self.assertEqual(pack["url"], "https://github.com/jishnu7/dictionaries/releases/download/v11/" + pack["file"])
             self.assertFalse((build.DIST / pack["file"]).exists())
 
-    def test_tiny_pack_preserves_beta_hindi(self):
+    def test_marathi_pack_is_independent_of_hindi(self):
         voice.CACHE.mkdir()
         (voice.CACHE / self.sha).write_bytes(self.data)
         compressed = gzip.compress(self.data)
@@ -91,10 +91,10 @@ class VoicePackTest(unittest.TestCase):
             name: {"gzip": name + ".gz", "sha256": key, "size": len(compressed)}
             for name in ("model.tzf", "vad.onnx")
         })
-        self.models.write_text(json.dumps({"hi": self.model, "tiny-hi": tiny}))
+        self.models.write_text(json.dumps({"hi": self.model, "tiny-mr": tiny}))
         legacy, new = voice.build_voices(build.DIST, "")
-        self.assertEqual((legacy["id"], new["id"]), ("voice-hi", "voice-tiny-hi"))
-        self.assertEqual(new["lang"], "hi")
+        self.assertEqual((legacy["id"], new["id"]), ("voice-hi", "voice-tiny-mr"))
+        self.assertEqual(new["lang"], "mr")
         with zipfile.ZipFile(build.DIST / new["file"]) as archive:
             for name in tiny["files"]:
                 self.assertEqual(archive.read(name), self.data)
