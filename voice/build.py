@@ -48,8 +48,6 @@ def notice(model):
         terms = (HERE / "tinyasr-LICENSE.txt").read_text(encoding="utf-8")
         terms += "\nSilero VAD\n" + (HERE / "silero-LICENSE.txt").read_text(encoding="utf-8")
         source += model["files"]["model.tzf"]["gzip"]
-    elif model["license"] == "MIT":
-        terms = (HERE / "moonshine-LICENSE.txt").read_text(encoding="utf-8")
     else:
         raise ValueError("Missing license notice")
     return (f"{model['model']} ({model['name']}) by {model['author']}\n"
@@ -94,4 +92,8 @@ def build_voices(dist, base_url):
                    for code, model in sorted(models.items())]
         for entry in entries:
             (stage / entry["file"]).replace(dist / entry["file"])
+    # Beta 1 validates the original IDs, formats and release URLs. Reuse published
+    # v11 metadata without fetching or republishing superseded model archives.
+    legacy = HERE / "beta1.json"
+    entries.extend(json.loads(legacy.read_text(encoding="utf-8")))
     return entries

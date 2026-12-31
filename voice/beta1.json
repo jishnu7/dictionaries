@@ -1,0 +1,30 @@
+[
+  {
+    "name": "English",
+    "version": 1,
+    "model": "Moonshine Small",
+    "format": "moonshine-streaming-ort",
+    "license": "MIT",
+    "author": "Moonshine AI",
+    "id": "voice-en",
+    "lang": "en",
+    "file": "voice-en.zip",
+    "size": 142468104,
+    "sha256": "74e9dc7ebf161ec8aa65f850b41a6824c020a8c411d681a4e954257c457975c4",
+    "url": "https://github.com/jishnu7/dictionaries/releases/download/v11/voice-en.zip"
+  },
+  {
+    "name": "Hindi",
+    "version": 1,
+    "model": "Koyal 120M",
+    "format": "koyal-tdt-int8-onnx",
+    "license": "CC-BY-4.0",
+    "author": "Adalat AI",
+    "id": "voice-hi",
+    "lang": "hi",
+    "file": "voice-hi.zip",
+    "size": 200873910,
+    "sha256": "128434a3a123c51a2d534e28895f08131364040ea8293b9871a0a7c7d651abe3",
+    "url": "https://github.com/jishnu7/dictionaries/releases/download/v11/voice-hi.zip"
+  }
+]

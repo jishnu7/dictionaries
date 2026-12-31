@@ -98,17 +98,17 @@ even though its dictionary ships with the app.
   Each group uses one download identified by the code in parentheses.
   Source hashes and sizes in `files` verify the gzip downloads before extraction.
   Each ZIP includes `model.tzf`, `vad.onnx` and license notices.
-* For beta 1 compatibility, keep the original English and Hindi packs with their own IDs.
-  English uses Moonshine Small Streaming (MIT), quantized ORT files from the
-  [Moonshine AI catalogue](https://github.com/moonshine-ai/moonshine/blob/d8d8fa29d05ca67441a7719e70099f9f48917a93/core/moonshine-model-file-metadata.generated.cpp).
-* Hindi, Kannada, Malayalam and Telugu use [Adalat AI Koyal 120M](https://huggingface.co/collections/adalat-ai/koyal-onnx)
+* Beta 1 still reads the English and Hindi entries in `voice/beta1.json`.
+  Preserve release v11 and its assets. These two links stay in the shared index,
+  but new releases do not rebuild or redistribute those ZIPs.
+* Kannada, Malayalam and Telugu use [Adalat AI Koyal 120M](https://huggingface.co/collections/adalat-ai/koyal-onnx)
   INT8 ONNX exports ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   Each archive contains the encoder, joint decoder, vocabulary and config.
   The keyboard supplies shared processing components such as the NeMo 80-band frontend.
 
 Each voice entry carries a stable `id` (e.g. `voice-ml`), `lang`, `name`, `model`,
 `format`, independent `version`, `file`, release `url`, byte `size`, ZIP `sha256`,
-per-file hashes in `files`, and attribution. Check the voice version by ID on
+per-file hashes in `files` for actively built packs, and attribution. Check the voice version by ID on
 every index refresh, even if the dictionary version is unchanged. Verify the ZIP
 before installation. Model files sit at the archive root alongside `NOTICE.txt`.
 The upstream files are unchanged and retain their own licenses.
@@ -123,8 +123,8 @@ make index VOICES=1 BASE_URL=https://github.com/jishnu7/dictionaries/releases/do
 python3 -m unittest voice.test_packs
 ```
 
-The initial download is about 1.13 GB. The builder verifies each file against
-`voice/models.json` and caches it by SHA-256 in `build/voice/`. The ten
+The initial download is about 783 MB. The builder verifies each file against
+`voice/models.json` and caches it by SHA-256 in `build/voice/`. The eight
 `dist/voice-*.zip` files are release assets only. Local builds without
 `VOICES=1` remain dictionary-only. When updating a model, verify source and
 license, update its pinned URLs, sizes and hashes, then increment its own version.

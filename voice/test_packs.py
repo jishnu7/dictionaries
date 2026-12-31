@@ -32,6 +32,7 @@ class VoicePackTest(unittest.TestCase):
             "version": 1, "license": "CC-BY-4.0", "author": "Adalat AI", "model": "Koyal",
             "files": {"encoder.onnx": {"size": len(self.data), "sha256": self.sha}},
         }
+        (self.root / "beta1.json").write_text("[]")
         self.models = self.root / "models.json"
         self.models.write_text(json.dumps({"ml": self.model}))
 
@@ -66,6 +67,17 @@ class VoicePackTest(unittest.TestCase):
         self.assertEqual(old, self.index.read_bytes())
         self.assertFalse((voice.CACHE / self.sha).exists())
         self.assertFalse((build.DIST / "voice-ml.zip").exists())
+
+    def test_beta_one_links_are_preserved_without_rebuilding(self):
+        legacy = json.loads(Path(__file__).with_name("beta1.json").read_text())
+        self.assertEqual([p["id"] for p in legacy], ["voice-en", "voice-hi"])
+        (self.root / "beta1.json").write_text(json.dumps(legacy))
+        self.models.write_text("{}")
+        build.build_index(voices=True, base_url="https://example.org/v12")
+        self.assertEqual(json.loads(self.index.read_text())["voices"], legacy)
+        for pack in legacy:
+            self.assertEqual(pack["url"], "https://github.com/jishnu7/dictionaries/releases/download/v11/" + pack["file"])
+            self.assertFalse((build.DIST / pack["file"]).exists())
 
     def test_tiny_pack_preserves_beta_hindi(self):
         voice.CACHE.mkdir()
