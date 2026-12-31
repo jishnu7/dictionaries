@@ -88,11 +88,18 @@ A GitHub release contains one manifest at
 `https://github.com/jishnu7/dictionaries/releases/latest/download/index.json`.
 The existing `schemes` array lists dictionary packs. The optional `voices` array
 lists independent voice packs. Read both from the same response and treat a missing
-`voices` field as an empty list on older releases. Match voice packs by `lang`
+`voices` field as an empty list on older releases. Match voice packs by `id` and `format`
 even when the keyboard uses several scripts or layouts. English has a voice pack
 even though its dictionary ships with the app.
 
-* English uses Moonshine Small Streaming (MIT), quantized ORT files from the
+* [TinyASR](https://github.com/dkaraush/tinyasr) uses Apache-2.0 models and MIT-licensed Silero VAD.
+  The five `voice-tiny-*` packs cover English (en), Hindi/Marathi/Urdu (hi),
+  Bengali (bn), Gujarati/Punjabi/Odia/Assamese (gu) and Tamil (ta).
+  Each group uses one download identified by the code in parentheses.
+  Source hashes and sizes in `files` verify the gzip downloads before extraction.
+  Each ZIP includes `model.tzf`, `vad.onnx` and license notices.
+* For beta 1 compatibility, keep the original English and Hindi packs with their own IDs.
+  English uses Moonshine Small Streaming (MIT), quantized ORT files from the
   [Moonshine AI catalogue](https://github.com/moonshine-ai/moonshine/blob/d8d8fa29d05ca67441a7719e70099f9f48917a93/core/moonshine-model-file-metadata.generated.cpp).
 * Hindi, Kannada, Malayalam and Telugu use [Adalat AI Koyal 120M](https://huggingface.co/collections/adalat-ai/koyal-onnx)
   INT8 ONNX exports ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
@@ -116,8 +123,8 @@ make index VOICES=1 BASE_URL=https://github.com/jishnu7/dictionaries/releases/do
 python3 -m unittest voice.test_packs
 ```
 
-The initial download is about 946 MB. The builder verifies each file against
-`voice/models.json` and caches it by SHA-256 in `build/voice/`. The five
-`dist/voice-<lang>.zip` files are release assets only. Local builds without
+The initial download is about 1.13 GB. The builder verifies each file against
+`voice/models.json` and caches it by SHA-256 in `build/voice/`. The ten
+`dist/voice-*.zip` files are release assets only. Local builds without
 `VOICES=1` remain dictionary-only. When updating a model, verify source and
 license, update its pinned URLs, sizes and hashes, then increment its own version.

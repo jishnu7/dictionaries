@@ -1,5 +1,6 @@
 """Build language model archives from pinned, verified upstream files."""
 
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -43,6 +44,10 @@ def notice(model):
     if model["license"] == "CC-BY-4.0":
         source = source.replace("/resolve/", "/tree/")
         terms = "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/"
+    elif model["license"] == "Apache-2.0":
+        terms = (HERE / "tinyasr-LICENSE.txt").read_text(encoding="utf-8")
+        terms += "\nSilero VAD\n" + (HERE / "silero-LICENSE.txt").read_text(encoding="utf-8")
+        source += model["files"]["model.tzf"]["gzip"]
     elif model["license"] == "MIT":
         terms = (HERE / "moonshine-LICENSE.txt").read_text(encoding="utf-8")
     else:
@@ -58,12 +63,21 @@ def build_pack(lang, model, output, base_url):
         for name, spec in sorted(model["files"].items()):
             if Path(name).name != name or "\\" in name or name in ("", ".", "..", "NOTICE.txt"):
                 raise ValueError(f"Invalid member {name}")
-            src = fetch(model["source"] + name, spec)
-            with src.open("rb") as reader, archive.open(zipfile.ZipInfo(name), "w") as writer:
+            source = spec.get("gzip", name)
+            if Path(source).name != source or "\\" in source:
+                raise ValueError(f"Invalid source {source}")
+            src = fetch(model["source"] + source, spec)
+            info = zipfile.ZipInfo(name)
+            if "gzip" in spec:
+                info.compress_type = zipfile.ZIP_DEFLATED
+            with (gzip.open(src, "rb") if "gzip" in spec else src.open("rb")) as reader, archive.open(info, "w") as writer:
                 shutil.copyfileobj(reader, writer, 1024 * 1024)
         archive.writestr(zipfile.ZipInfo("NOTICE.txt"), notice(model).encode("utf-8"))
     entry = dict(model, id=f"voice-{lang}", lang=lang, file=path.name,
                  size=path.stat().st_size, sha256=digest(path))
+    if lang.startswith("tiny-"):
+        # Keep legacy voice-en and voice-hi entries available to beta 1.
+        entry["lang"] = lang.removeprefix("tiny-")
     if base_url:
         entry["url"] = f"{base_url.rstrip('/')}/{path.name}"
     print(f"{path.name} {entry['size']:,} bytes {entry['sha256']}", flush=True)

@@ -1,5 +1,6 @@
 """Offline tests. Run from the repository root with python3 -m unittest voice.test_packs."""
 
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -65,3 +66,24 @@ class VoicePackTest(unittest.TestCase):
         self.assertEqual(old, self.index.read_bytes())
         self.assertFalse((voice.CACHE / self.sha).exists())
         self.assertFalse((build.DIST / "voice-ml.zip").exists())
+
+    def test_tiny_pack_preserves_beta_hindi(self):
+        voice.CACHE.mkdir()
+        (voice.CACHE / self.sha).write_bytes(self.data)
+        compressed = gzip.compress(self.data)
+        key = hashlib.sha256(compressed).hexdigest()
+        (voice.CACHE / key).write_bytes(compressed)
+        for name in ("tinyasr", "silero"):
+            (self.root / f"{name}-LICENSE.txt").write_text(name)
+        tiny = dict(self.model, model="TinyASR", license="Apache-2.0", files={
+            name: {"gzip": name + ".gz", "sha256": key, "size": len(compressed)}
+            for name in ("model.tzf", "vad.onnx")
+        })
+        self.models.write_text(json.dumps({"hi": self.model, "tiny-hi": tiny}))
+        legacy, new = voice.build_voices(build.DIST, "")
+        self.assertEqual((legacy["id"], new["id"]), ("voice-hi", "voice-tiny-hi"))
+        self.assertEqual(new["lang"], "hi")
+        with zipfile.ZipFile(build.DIST / new["file"]) as archive:
+            for name in tiny["files"]:
+                self.assertEqual(archive.read(name), self.data)
+            self.assertIn(b"silero", archive.read("NOTICE.txt"))
