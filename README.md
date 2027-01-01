@@ -84,47 +84,5 @@ GPLv2
 Offline voice typing
 --------------------
 
-A GitHub release contains one manifest at
-`https://github.com/jishnu7/dictionaries/releases/latest/download/index.json`.
-The existing `schemes` array lists dictionary packs. The optional `voices` array
-lists independent voice packs. Read both from the same response and treat a missing
-`voices` field as an empty list on older releases. Match voice packs by `id` and `format`
-even when the keyboard uses several scripts or layouts. English has a voice pack
-even though its dictionary ships with the app.
-
-* [TinyASR](https://github.com/dkaraush/tinyasr) uses Apache-2.0 models and MIT-licensed Silero VAD.
-  The four `voice-tiny-*` packs cover English (en), Marathi/Urdu (mr),
-  Bengali (bn) and Gujarati/Punjabi/Odia/Assamese (gu).
-  Each group uses one download identified by the code in parentheses.
-  Source hashes and sizes in `files` verify the gzip downloads before extraction.
-  Each ZIP includes `model.tzf`, `vad.onnx` and license notices.
-* Beta 1 still reads the English entry in `voice/beta1.json`.
-  Preserve release v11 and its assets. This link stays in the shared index,
-  but new releases do not rebuild or redistribute that ZIP.
-* Hindi, Kannada, Malayalam, Tamil and Telugu use [Adalat AI Koyal 120M](https://huggingface.co/collections/adalat-ai/koyal-onnx)
-  INT8 ONNX exports ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-  Each archive contains the encoder, joint decoder, vocabulary and config.
-  The keyboard supplies shared processing components such as the NeMo 80-band frontend.
-
-Each voice entry carries a stable `id` (e.g. `voice-ml`), `lang`, `name`, `model`,
-`format`, independent `version`, `file`, release `url`, byte `size`, ZIP `sha256`,
-per-file hashes in `files` for actively built packs, and attribution. Check the voice version by ID on
-every index refresh, even if the dictionary version is unchanged. Verify the ZIP
-before installation. Model files sit at the archive root alongside `NOTICE.txt`.
-The upstream files are unchanged and retain their own licenses.
-
-Use Python 3.11+ and curl. Release builds enable voice packs explicitly. For example,
-substitute the intended release tag for `vN` below.
-
-```sh
-make all VOICES=1 BASE_URL=https://github.com/jishnu7/dictionaries/releases/download/vN
-# Or rebuild the shared index from existing dist/<code>.json dictionary sidecars
-make index VOICES=1 BASE_URL=https://github.com/jishnu7/dictionaries/releases/download/vN
-python3 -m unittest voice.test_packs
-```
-
-The initial download is about 1146 MB. The builder verifies each file against
-`voice/models.json` and caches it by SHA-256 in `build/voice/`. The nine
-`dist/voice-*.zip` files are release assets only. Local builds without
-`VOICES=1` remain dictionary-only. When updating a model, verify source and
-license, update its pinned URLs, sizes and hashes, then increment its own version.
+* [Adalat AI Koyal 120M](https://huggingface.co/collections/adalat-ai/koyal-onnx)
+* [TinyASR](https://github.com/dkaraush/tinyasr)
